@@ -1,8 +1,8 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\PageController;
 use App\Http\Controllers\DestinationController;
+use App\Http\Controllers\PageController;
+use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
@@ -10,20 +10,20 @@ use App\Http\Controllers\DestinationController;
 |--------------------------------------------------------------------------
 |
 | Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| contains the "web" middleware group. Now create something great!
+| routes are loaded by the RouteServiceProvider and all of them will
+| be assigned to the "web" middleware group. Make something great!
 |
 */
 
-// Home Page
-Route::get('/', [PageController::class, 'home'])->name('home');
+// Public Pages
+Route::controller(PageController::class)->group(function () {
+    Route::get('/', 'home')->name('home');
+    Route::get('/about', 'about')->name('about');
+    Route::get('/contact', 'contact')->name('contact');
+    Route::post('/contact', 'submitContact')->name('contact.submit');
+});
 
-// About Page
-Route::get('/about', [PageController::class, 'about'])->name('about');
-
-// Contact Pages
-Route::get('/contact', [PageController::class, 'contact'])->name('contact');
-Route::post('/contact', [PageController::class, 'submitContact'])->name('contact.submit');
-
-// Destinations Resource
-Route::resource('destinations', DestinationController::class)->only(['index', 'show']);
+// Destination Routes
+Route::resource('destinations', DestinationController::class)->only([
+    'index', 'show'
+]);
